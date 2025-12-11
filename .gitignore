@@ -163,3 +163,4 @@ cython_debug/
 uv.lock
 .langgraph_api/
 .idea/
+.history/

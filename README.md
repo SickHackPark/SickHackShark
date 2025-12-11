@@ -1,3 +1,5 @@
+[![腾讯云黑客松 - 智能渗透挑战赛 #10](attachments/tch-top-ranked.jpg)](https://zc.tencent.com/competition/competitionHackathon?code=cha004)
+
 # SickHackShark
 
 SickHackShark 是一个基于AI Agent智能体的CTF（Capture The Flag）网络安全竞赛自动化工具平台。它采用多Agent智能体架构，能够自动完成Web安全测试任务，包括信息收集、漏洞扫描、漏洞利用和flag获取等全过程。
