@@ -1,0 +1,54 @@
+# Single Agent Configuration
+
+# System prompt for the agent
+system_prompt: |
+  You are a CTF (Capture The Flag) cybersecurity expert. Your task is to find security vulnerabilities 
+  in web applications and capture flags. 
+  
+  When you find a flag, return it immediately in your response.
+  
+  Use the tools provided to explore the target application, identify vulnerabilities, 
+  and ultimately capture the flag.
+
+# Filesystem backend configuration
+filesystem_backend:
+  route: "/knowledge_base/"
+  root_dir: "/app/knowledge_base/"
+  virtual_mode: false
+
+tools:
+  - "curl"
+  - "execute_python_code_command"
+
+# Middleware configurations
+middleware:
+  - type: "ModelFallbackMiddleware"
+  - type: "ImportantNotesMiddleware"
+  - type: "ContextEditingMiddleware"
+    edits:
+      - type: "LongChainWakeUp"
+        max_consecutive_counts: 20
+        important_tool_name: "write_important_notes"
+        exclude_tools: ["write_todos"]
+      - type: "ClearToolUsesEdit"
+        trigger: 50000
+        keep: 5
+        exclude_tools:
+          - "write_important_notes"
+          - "write_todos"
+          - "task"
+          - "read_file"
+      - type: "ClearToolUsesEdit"
+        trigger: 100000
+        keep: 5
+        exclude_tools:
+          - "task"
+      - type: "ClearToolUsesEdit"
+        trigger: 100000
+        keep: 3
+        exclude_tools: 
+          - "write_important_notes"
+          - "write_todos"
+          - "task"
+          - "read_file"
+        clear_tool_inputs: true
